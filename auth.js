@@ -71,6 +71,22 @@ async function supaAuthHdrs(extra) {
   return h;
 }
 
+// Trae TODAS las filas de una consulta, de a páginas: Supabase corta cada respuesta
+// (1000 filas por defecto). El orden de la consulta tiene que terminar en un campo
+// único (ej. _id o id) para que las páginas no se pisen.
+async function supaTodos(url) {
+  var todas = [];
+  var sep = url.indexOf('?') >= 0 ? '&' : '?';
+  for (var desde = 0; ; ) {
+    var r = await fetch(url + sep + 'limit=1000&offset=' + desde, { headers: await supaAuthHdrs() });
+    if (!r.ok) throw new Error('Supabase ' + r.status);
+    var pagina = await r.json();
+    if (!pagina.length) return todas;
+    Array.prototype.push.apply(todas, pagina);
+    desde += pagina.length;
+  }
+}
+
 function authLogout() {
   var s = authSesion();
   sessionStorage.removeItem(SES_KEY);

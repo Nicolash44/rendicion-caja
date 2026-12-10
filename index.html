@@ -482,9 +482,7 @@ async function supaCargar() {
   const base = supaBase();
   if (!base) return null;
   try {
-    const r = await fetch(base + '/rest/v1/rendiciones?order=_id.desc&limit=500', { headers: await supaHdrs() });
-    if (!r.ok) return null;
-    return (await r.json()).map(unflatten);
+    return (await supaTodos(base + '/rest/v1/rendiciones?order=_id.desc')).map(unflatten);
   } catch(e) { return null; }
 }
 
@@ -1445,8 +1443,7 @@ async function cargarGastos() {
   var hasta = document.getElementById('g-to').value;
   var url = cfg.url + '/rest/v1/gastos?order=fecha.desc,id.desc&select=*';
   try {
-    var r = await fetch(url, { headers: await supaAuthHdrs() });
-    var lista = await r.json();
+    var lista = await supaTodos(url);
     // Filtrar por fecha en JS (formato DD/MM/YYYY)
     function fechaISO(f) { var p=f.split('/'); return p[2]+'-'+p[1]+'-'+p[0]; }
     if (desde) lista = lista.filter(function(g){ return fechaISO(g.fecha) >= desde; });
@@ -1544,12 +1541,10 @@ async function renderBalance() {
   var year = document.getElementById('bal-year').value || new Date().getFullYear();
 
   // Cargar rendiciones del año
-  var r1 = await fetch(cfg.url + '/rest/v1/rendiciones?select=fecha,total_general,gastos&order=fecha.asc', { headers: await supaAuthHdrs() });
-  var rendiciones = await r1.json();
+  var rendiciones = await supaTodos(cfg.url + '/rest/v1/rendiciones?select=fecha,total_general,gastos&order=fecha.asc,_id.asc');
 
   // Cargar gastos del año
-  var r2 = await fetch(cfg.url + '/rest/v1/gastos?select=fecha,monto&order=fecha.asc', { headers: await supaAuthHdrs() });
-  var gastosTab = await r2.json();
+  var gastosTab = await supaTodos(cfg.url + '/rest/v1/gastos?select=fecha,monto&order=fecha.asc,id.asc');
 
   var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 
