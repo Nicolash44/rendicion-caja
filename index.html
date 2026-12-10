@@ -116,26 +116,19 @@
   /* TOAST */
   #toast { position: fixed; bottom: 1.5rem; right: 1.5rem; padding: 0.55rem 1rem; border-radius: 6px; font-family: var(--mono); font-size: 0.8rem; z-index: 999; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
 </style>
+<script src="auth.js"></script>
 <script>
-var SUPA_URL_AUTH = 'https://dihhccmimdzcfsjcobgs.supabase.co';
-var SUPA_KEY_AUTH = 'sb_publishable_Sf68jNa72m3UJcsl014Vhg_sFp_BYqD';
-
-function md5(s){function sa(x,y){var l=(x&0xffff)+(y&0xffff),m=(x>>16)+(y>>16)+(l>>16);return(m<<16)|(l&0xffff);}function rl(n,c){return(n<<c)|(n>>>(32-c));}function cm(q,a,b,x,s,t){return sa(rl(sa(sa(a,q),sa(x,t)),s),b);}function ff(a,b,c,d,x,s,t){return cm((b&c)|((~b)&d),a,b,x,s,t);}function gg(a,b,c,d,x,s,t){return cm((b&d)|(c&(~d)),a,b,x,s,t);}function hh(a,b,c,d,x,s,t){return cm(b^c^d,a,b,x,s,t);}function ii(a,b,c,d,x,s,t){return cm(c^(b|(~d)),a,b,x,s,t);}var ht='0123456789abcdef',u8=unescape(encodeURIComponent(s)),ml=u8.length,wa=[],i;for(i=0;i<ml-3;i+=4)wa.push(u8.charCodeAt(i)+(u8.charCodeAt(i+1)<<8)+(u8.charCodeAt(i+2)<<16)+(u8.charCodeAt(i+3)<<24));switch(ml%4){case 0:wa.push(0x80);break;case 1:wa.push(u8.charCodeAt(ml-1)+0x8000);break;case 2:wa.push(u8.charCodeAt(ml-2)+(u8.charCodeAt(ml-1)<<8)+0x800000);break;case 3:wa.push(u8.charCodeAt(ml-3)+(u8.charCodeAt(ml-2)<<8)+(u8.charCodeAt(ml-1)<<16)+0x80000000);break;}while(wa.length%16!==14)wa.push(0);wa.push(ml*8);wa.push(0);var a=1732584193,b=-271733879,c=-1732584194,d=271733878;for(i=0;i<wa.length;i+=16){var oa=a,ob=b,oc=c,od=d;a=ff(a,b,c,d,wa[i],7,-680876936);d=ff(d,a,b,c,wa[i+1],12,-389564586);c=ff(c,d,a,b,wa[i+2],17,606105819);b=ff(b,c,d,a,wa[i+3],22,-1044525330);a=ff(a,b,c,d,wa[i+4],7,-176418897);d=ff(d,a,b,c,wa[i+5],12,1200080426);c=ff(c,d,a,b,wa[i+6],17,-1473231341);b=ff(b,c,d,a,wa[i+7],22,-45705983);a=ff(a,b,c,d,wa[i+8],7,1770035416);d=ff(d,a,b,c,wa[i+9],12,-1958414417);c=ff(c,d,a,b,wa[i+10],17,-42063);b=ff(b,c,d,a,wa[i+11],22,-1990404162);a=ff(a,b,c,d,wa[i+12],7,1804603682);d=ff(d,a,b,c,wa[i+13],12,-40341101);c=ff(c,d,a,b,wa[i+14],17,-1502002290);b=ff(b,c,d,a,wa[i+15],22,1236535329);a=gg(a,b,c,d,wa[i+1],5,-165796510);d=gg(d,a,b,c,wa[i+6],9,-1069501632);c=gg(c,d,a,b,wa[i+11],14,643717713);b=gg(b,c,d,a,wa[i+0],20,-373897302);a=gg(a,b,c,d,wa[i+5],5,-701558691);d=gg(d,a,b,c,wa[i+10],9,38016083);c=gg(c,d,a,b,wa[i+15],14,-660478335);b=gg(b,c,d,a,wa[i+4],20,-405537848);a=gg(a,b,c,d,wa[i+9],5,568446438);d=gg(d,a,b,c,wa[i+14],9,-1019803690);c=gg(c,d,a,b,wa[i+3],14,-187363961);b=gg(b,c,d,a,wa[i+8],20,1163531501);a=gg(a,b,c,d,wa[i+13],5,-1444681467);d=gg(d,a,b,c,wa[i+2],9,-51403784);c=gg(c,d,a,b,wa[i+7],14,1735328473);b=gg(b,c,d,a,wa[i+12],20,-1926607734);a=hh(a,b,c,d,wa[i+5],4,-378558);d=hh(d,a,b,c,wa[i+8],11,-2022574463);c=hh(c,d,a,b,wa[i+11],16,1839030562);b=hh(b,c,d,a,wa[i+14],23,-35309556);a=hh(a,b,c,d,wa[i+1],4,-1530992060);d=hh(d,a,b,c,wa[i+4],11,1272893353);c=hh(c,d,a,b,wa[i+7],16,-155497632);b=hh(b,c,d,a,wa[i+10],23,-1094730640);a=hh(a,b,c,d,wa[i+13],4,681279174);d=hh(d,a,b,c,wa[i+0],11,-358537222);c=hh(c,d,a,b,wa[i+3],16,-722521979);b=hh(b,c,d,a,wa[i+6],23,76029189);a=hh(a,b,c,d,wa[i+9],4,-640364487);d=hh(d,a,b,c,wa[i+12],11,-421815835);c=hh(c,d,a,b,wa[i+15],16,530742520);b=hh(b,c,d,a,wa[i+2],23,-995338651);a=ii(a,b,c,d,wa[i+0],6,-198630844);d=ii(d,a,b,c,wa[i+7],10,1126891415);c=ii(c,d,a,b,wa[i+14],15,-1416354905);b=ii(b,c,d,a,wa[i+5],21,-57434055);a=ii(a,b,c,d,wa[i+12],6,1700485571);d=ii(d,a,b,c,wa[i+3],10,-1894986606);c=ii(c,d,a,b,wa[i+10],15,-1051523);b=ii(b,c,d,a,wa[i+1],21,-2054922799);a=ii(a,b,c,d,wa[i+8],6,1873313359);d=ii(d,a,b,c,wa[i+15],10,-30611744);c=ii(c,d,a,b,wa[i+6],15,-1560198380);b=ii(b,c,d,a,wa[i+13],21,1309151649);a=ii(a,b,c,d,wa[i+4],6,-145523070);d=ii(d,a,b,c,wa[i+11],10,-1120210379);c=ii(c,d,a,b,wa[i+2],15,718787259);b=ii(b,c,d,a,wa[i+9],21,-343485551);a=sa(a,oa);b=sa(b,ob);c=sa(c,oc);d=sa(d,od);}var h='';for(var j=0;j<4;j++){var w=[a,b,c,d][j];for(var k=0;k<4;k++){h+=ht.charAt((w>>>(k*8+4))&0xf)+ht.charAt((w>>>(k*8))&0xf);}}return h;}
 
 async function doLogin() {
   var user = document.getElementById('l-user').value.trim();
   var pass = document.getElementById('l-pass').value.trim();
   if (!user || !pass) { document.getElementById('l-err').style.display='block'; return; }
-  var hash = md5(pass);
   try {
-    var r = await fetch(SUPA_URL_AUTH + '/rest/v1/usuarios?usuario=eq.' + encodeURIComponent(user) + '&password_hash=eq.' + encodeURIComponent(hash) + '&select=nombre,admin,rol', {
-      headers: { 'apikey': SUPA_KEY_AUTH, 'Authorization': 'Bearer ' + SUPA_KEY_AUTH }
-    });
-    var data = await r.json();
-    if (!data || !data.length) { document.getElementById('l-err').style.display='block'; return; }
-    var u = data[0];
+    var u = await authLogin(user, pass);
+    if (!u) { document.getElementById('l-err').style.display='block'; return; }
     var rolVal = (u.rol||'cajera').trim();
-    sessionStorage.setItem('rdcaja_admin', JSON.stringify({user:user, nombre:u.nombre, admin:u.admin, rol:rolVal}));
+    u.admin = rolVal === 'admin';
+    sessionStorage.setItem('rdcaja_admin', JSON.stringify({user:u.usuario, nombre:u.nombre, admin:u.admin, rol:rolVal}));
     var rol = rolVal;
     if (rol === 'readonly') {
       document.getElementById('login-overlay').style.display = 'none';
@@ -154,6 +147,7 @@ async function doLogin() {
   }
 }
 function doLogout() {
+  authLogout();
   sessionStorage.removeItem('rdcaja_admin');
   window.location.href = 'index.html';
 }
@@ -253,30 +247,8 @@ function doLogout() {
     <div class="cfg-card">
       <div class="card-title">SQL — crear tabla (una sola vez)</div>
       <p style="font-size:0.8rem;color:var(--text2);margin-bottom:0.75rem">Corré esto en el SQL Editor de Supabase:</p>
-      <pre class="sql" id="sql-pre">-- Corré esto si es la primera vez:
-create table if not exists rendiciones (
-  _id bigint primary key,
-  fecha text, cajera text,
-  efectivo_total numeric default 0,
-  visa_credito numeric default 0,
-  visa_debito numeric default 0,
-  amex numeric default 0,
-  mastercard numeric default 0,
-  maestro numeric default 0,
-  naranja numeric default 0,
-  transferencias numeric default 0,
-  or_patagway numeric default 0,
-  cuenta_dni numeric default 0,
-  total_general numeric default 0,
-  _guardado text
-);
-alter table rendiciones enable row level security;
-create policy "acceso anonimo" on rendiciones
-  for all using (true) with check (true);
-
--- Si ya tenías la tabla vieja, corré esto en su lugar:
--- drop table rendiciones;
--- y volvé a crear con el CREATE de arriba.</pre>
+      <pre class="sql" id="sql-pre">-- La estructura y las reglas de acceso están en la carpeta supabase/ del repo.
+-- No crear políticas "for all using (true)": dejan la base abierta a cualquiera.</pre>
       <button class="btn" style="margin-top:0.6rem"
         onclick="navigator.clipboard.writeText(document.getElementById('sql-pre').textContent).then(()=>toast('SQL copiado','ok'))">
         Copiar SQL
@@ -476,7 +448,6 @@ create policy "acceso anonimo" on rendiciones
 // ══ VARIABLES GLOBALES ═══════════════════════════════════════════
 var sortCol = 'fecha', sortDir = 1, filtro = {};
 var editandoId = null;
-var MP_TOKEN = 'APP_USR-2465170409214671-060420-b591e7374fcfded2c9122a16db06a62d-103804473';
 
 // ══ SUPABASE CONFIG ═══════════════════════════════════════════════
 const LOC_KEY = 'rdcaja_data';
@@ -492,9 +463,8 @@ function supaBase() {
   const { url } = getCfg();
   return url ? url.replace(/\/+$/, '') : null;
 }
-function supaHdrs() {
-  const { key } = getCfg();
-  return { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key, 'Prefer': 'return=minimal' };
+async function supaHdrs() {
+  return supaAuthHdrs({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' });
 }
 
 async function supaGuardar(entry) {
@@ -502,7 +472,7 @@ async function supaGuardar(entry) {
   if (!base) return false;
   try {
     const r = await fetch(base + '/rest/v1/rendiciones', {
-      method: 'POST', headers: supaHdrs(), body: JSON.stringify(flatten(entry))
+      method: 'POST', headers: await supaHdrs(), body: JSON.stringify(flatten(entry))
     });
     return r.ok;
   } catch(e) { return false; }
@@ -512,7 +482,7 @@ async function supaCargar() {
   const base = supaBase();
   if (!base) return null;
   try {
-    const r = await fetch(base + '/rest/v1/rendiciones?order=_id.desc&limit=500', { headers: supaHdrs() });
+    const r = await fetch(base + '/rest/v1/rendiciones?order=_id.desc&limit=500', { headers: await supaHdrs() });
     if (!r.ok) return null;
     return (await r.json()).map(unflatten);
   } catch(e) { return null; }
@@ -521,7 +491,7 @@ async function supaCargar() {
 async function supaEliminar(id) {
   const base = supaBase();
   if (!base) return;
-  try { await fetch(base + '/rest/v1/rendiciones?_id=eq.' + id, { method: 'DELETE', headers: supaHdrs() }); }
+  try { await fetch(base + '/rest/v1/rendiciones?_id=eq.' + id, { method: 'DELETE', headers: await supaHdrs() }); }
   catch(e) {}
 }
 
@@ -745,24 +715,16 @@ Devolvé exactamente este JSON con los valores reales del documento:
 
 REGLA CRÍTICA: para cada tarjeta, el valor es el número de la columna TOTAL (la última columna de la tabla). Si la fila está en blanco o vacía, el valor es 0. NUNCA pongas el mismo número en todas las tarjetas.`;
 
-  const ANT_KEY = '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';
-
   const contentBlock = imgType === 'application/pdf'
     ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: imgB64 } }
     : { type: 'image', source: { type: 'base64', media_type: imgType, data: imgB64 } };
 
   try {
-    const resp = await fetch('https://anthropic-proxy.agustinbustos.workers.dev/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 1000,
-        system: prompt,
-        messages: [{ role: 'user', content: [ contentBlock, { type: 'text', text: 'Extraé todos los datos de esta rendición.' } ] }]
-      })
+    const resp = await claudeProxy({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: 1000,
+      system: prompt,
+      messages: [{ role: 'user', content: [ contentBlock, { type: 'text', text: 'Extraé todos los datos de esta rendición.' } ] }]
     });
     const rawText = await resp.text();
     if (!resp.ok) throw new Error('API ' + resp.status + ': ' + rawText.slice(0,300));
@@ -960,11 +922,7 @@ async function verificarMP(fecha, transferenciaCajera) {
   var hasta = pts[2] + '-' + pts[1] + '-' + (String(parseInt(pts[0])+1).padStart(2,'0')) + 'T02:59:59Z';
 
   try {
-    var r = await fetch(
-      'https://api.mercadopago.com/v1/payments/search?range=date_created&begin_date=' + desde + '&end_date=' + hasta + '&status=approved&limit=100',
-      { headers: { 'Authorization': 'Bearer ' + MP_TOKEN } }
-    );
-    var data = await r.json();
+    var data = await mpPagos(desde, hasta);
     if (!data.results) throw new Error('Sin resultados');
 
     // Filtrar pagos que no son cobros del negocio:
@@ -1110,7 +1068,7 @@ async function guardarEdicion() {
   var base = supaBase();
   if (base) {
     try {
-      var hdrs = supaHdrs();
+      var hdrs = await supaHdrs();
       hdrs['Prefer'] = 'return=minimal';
       var r = await fetch(base + '/rest/v1/rendiciones?_id=eq.' + editandoId, {
         method: 'PATCH',
@@ -1426,6 +1384,7 @@ async function renderAnalisis() {
 
 <script>
 window.addEventListener('DOMContentLoaded', function() {
+  authLogout();
   sessionStorage.removeItem('rdcaja_admin');
   var cfg = getCfg();
   if (!cfg.url) saveCfg({ url: 'https://dihhccmimdzcfsjcobgs.supabase.co', key: 'sb_publishable_Sf68jNa72m3UJcsl014Vhg_sFp_BYqD' });
@@ -1463,7 +1422,7 @@ async function agregarGasto() {
   try {
     var r = await fetch(cfg.url + '/rest/v1/gastos', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key, 'Prefer': 'return=minimal' },
+      headers: await supaAuthHdrs({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
       body: JSON.stringify(row)
     });
     if (!r.ok) throw new Error();
@@ -1486,7 +1445,7 @@ async function cargarGastos() {
   var hasta = document.getElementById('g-to').value;
   var url = cfg.url + '/rest/v1/gastos?order=fecha.desc,id.desc&select=*';
   try {
-    var r = await fetch(url, { headers: { 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key } });
+    var r = await fetch(url, { headers: await supaAuthHdrs() });
     var lista = await r.json();
     // Filtrar por fecha en JS (formato DD/MM/YYYY)
     function fechaISO(f) { var p=f.split('/'); return p[2]+'-'+p[1]+'-'+p[0]; }
@@ -1537,7 +1496,7 @@ async function eliminarGasto(id) {
   try {
     await fetch(cfg.url + '/rest/v1/gastos?id=eq.' + id, {
       method: 'DELETE',
-      headers: { 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key }
+      headers: await supaAuthHdrs()
     });
     cargarGastos();
     toast('Gasto eliminado', 'ok');
@@ -1570,7 +1529,7 @@ async function abrirEditarGasto(g) {
   try {
     var r = await fetch(cfg.url + '/rest/v1/gastos?id=eq.' + g.id, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key, 'Prefer': 'return=minimal' },
+      headers: await supaAuthHdrs({ 'Content-Type': 'application/json', 'Prefer': 'return=minimal' }),
       body: JSON.stringify({ fecha: fechaStr, descripcion: newDesc, monto: newMonto, fecha_pago: fechaPagoStr })
     });
     if (!r.ok) throw new Error();
@@ -1585,11 +1544,11 @@ async function renderBalance() {
   var year = document.getElementById('bal-year').value || new Date().getFullYear();
 
   // Cargar rendiciones del año
-  var r1 = await fetch(cfg.url + '/rest/v1/rendiciones?select=fecha,total_general,gastos&order=fecha.asc', { headers: { 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key } });
+  var r1 = await fetch(cfg.url + '/rest/v1/rendiciones?select=fecha,total_general,gastos&order=fecha.asc', { headers: await supaAuthHdrs() });
   var rendiciones = await r1.json();
 
   // Cargar gastos del año
-  var r2 = await fetch(cfg.url + '/rest/v1/gastos?select=fecha,monto&order=fecha.asc', { headers: { 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key } });
+  var r2 = await fetch(cfg.url + '/rest/v1/gastos?select=fecha,monto&order=fecha.asc', { headers: await supaAuthHdrs() });
   var gastosTab = await r2.json();
 
   var MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
