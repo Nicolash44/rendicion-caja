@@ -10,12 +10,12 @@
     --border: #2a2a2a; --border2: #333;
     --accent: #00e5a0; --accent2: #00b87a;
     --warn: #f5a623; --danger: #ff4d4d;
-    --text: #e8e8e8; --text2: #888; --text3: #555;
-    --mono: 'Courier New', monospace;
+    --text: #e8e8e8; --text2: #a8a8a8; --text3: #8a8a8a;
+    --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Roboto Mono', 'DejaVu Sans Mono', monospace;
     --sans: system-ui, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; padding: 1.5rem 1rem; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-variant-numeric: tabular-nums; min-height: 100vh; padding: 1.5rem 1rem; }
 
   header { max-width: 860px; margin: 0 auto 1.5rem; display: flex; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
   header h1 { font-family: var(--mono); font-size: 1rem; font-weight: 700; color: var(--accent); }
@@ -66,11 +66,11 @@
   .card.full { grid-column: 1/-1; }
   .card.highlight { border-color: var(--accent); }
   .card.danger { border-color: var(--danger); }
-  .card-title { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.7rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
-  .kv { display: flex; justify-content: space-between; align-items: baseline; padding: 0.28rem 0; font-size: 0.83rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
+  .card-title { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.7rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+  .kv { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.3rem 0; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
   .kv:last-child { border: none; }
-  .kv-k { color: var(--text2); font-size: 0.78rem; }
-  .kv-v { font-family: var(--mono); font-weight: 500; }
+  .kv-k { color: var(--text2); font-size: 0.84rem; }
+  .kv-v { font-family: var(--mono); font-weight: 500; text-align: right; white-space: nowrap; }
   .kv-v.ac { color: var(--accent); }
   .big-num { font-family: var(--mono); font-size: 1.9rem; font-weight: 700; color: var(--accent); margin: 0.4rem 0 0.2rem; }
   .obs-box { background: rgba(245,166,35,0.06); border: 1px solid rgba(245,166,35,0.2); border-radius: 6px; padding: 0.7rem 0.9rem; font-size: 0.84rem; color: var(--warn); font-style: italic; line-height: 1.6; }
@@ -81,23 +81,25 @@
   .search-bar input[type=date] { min-width: 130px; }
   .totals-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 0.6rem; margin-bottom: 1.1rem; }
   .tc { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.8rem; }
-  .tc-l { font-size: 0.65rem; color: var(--text3); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
-  .tc-v { font-size: 1rem; font-weight: 700; font-family: var(--mono); color: var(--accent); }
+  .tc-l { font-size: 0.72rem; color: var(--text3); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.3rem; }
+  .tc-v { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; font-family: var(--mono); color: var(--accent); }
   .tc-v.neg { color: var(--danger); }
   .hist-wrap { overflow-x: auto; }
-  .htable { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-  .htable th { font-family: var(--mono); font-size: 0.67rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; cursor: pointer; white-space: nowrap; }
+  .htable { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .htable th { font-family: var(--mono); font-size: 0.72rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; cursor: pointer; white-space: nowrap; }
   .htable th:hover { color: var(--text2); }
   .htable td { padding: 0.5rem 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.03); font-family: var(--mono); color: var(--text2); white-space: nowrap; }
   .htable tr:hover td { background: rgba(255,255,255,0.025); cursor: pointer; }
   .htable td.ac { color: var(--accent); }
+  .htable td.num, .htable th.num { text-align: right; }
+  .htable .sub { display: block; font-size: 0.78rem; }
   .htable td.pos { color: var(--accent); }
   .htable td.neg { color: var(--danger); }
   .empty-h { text-align: center; padding: 3rem 1rem; color: var(--text3); font-family: var(--mono); font-size: 0.84rem; }
 
   /* CONFIG */
   .cfg-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1rem; max-width: 500px; }
-  .cfg-card .card-title { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.9rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+  .cfg-card .card-title { font-family: var(--mono); font-size: 0.75rem; font-weight: 600; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.9rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
   .field { margin-bottom: 0.8rem; }
   .field label { font-family: var(--mono); font-size: 0.7rem; color: var(--text3); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
   .field input { width: 100%; font-family: var(--mono); font-size: 0.8rem; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); border-radius: 4px; padding: 0.45rem 0.7rem; }
@@ -207,10 +209,10 @@ function doLogout() {
         <thead><tr>
           <th onclick="sortBy('fecha')">Fecha ↕</th>
           <th onclick="sortBy('cajera')">Cajera ↕</th>
-          <th onclick="sortBy('efectivo')">Efectivo ↕</th>
-          <th onclick="sortBy('tarjetas')">Tarjeta + QR ↕</th>
-          <th onclick="sortBy('transferencias')">Cuenta DNI ↕</th>
-          <th onclick="sortBy('total')">Total ↕</th>
+          <th class="num" onclick="sortBy('efectivo')">Efectivo ↕</th>
+          <th class="num" onclick="sortBy('tarjetas')">Tarjeta + QR ↕</th>
+          <th class="num" onclick="sortBy('transferencias')">Cuenta DNI ↕</th>
+          <th class="num" onclick="sortBy('total')">Total ↕</th>
           <th></th>
         </tr></thead>
         <tbody id="hist-body"></tbody>
@@ -292,10 +294,10 @@ function doLogout() {
           <thead><tr>
             <th>Fecha</th>
             <th>Cajera</th>
-            <th>Efectivo</th>
-            <th>Tarjeta + QR</th>
-            <th>Transfer</th>
-            <th>Total</th>
+            <th class="num">Efectivo</th>
+            <th class="num">Tarjeta + QR</th>
+            <th class="num">Transfer</th>
+            <th class="num">Total</th>
           </tr></thead>
           <tbody id="an-body"></tbody>
         </table>
@@ -326,7 +328,7 @@ function doLogout() {
           <input type="text" id="g-desc" placeholder="Ej: Insumos de limpieza, sueldo, servicio..." style="width:100%;font-family:var(--mono);font-size:0.82rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text);border-radius:4px;padding:0.4rem 0.6rem">
         </div>
         <div style="margin-bottom:0.6rem">
-          <div style="font-family:var(--mono);font-size:0.7rem;color:var(--text3);margin-bottom:4px;text-transform:uppercase">Fecha de pago <span style="color:var(--text3);font-size:0.65rem">(opcional)</span></div>
+          <div style="font-family:var(--mono);font-size:0.7rem;color:var(--text3);margin-bottom:4px;text-transform:uppercase">Fecha de pago <span style="color:var(--text3);font-size:0.72rem">(opcional)</span></div>
           <input type="date" id="g-fecha-pago" style="width:100%;font-family:var(--mono);font-size:0.82rem;background:var(--surface2);border:1px solid var(--border2);color:var(--text);border-radius:4px;padding:0.4rem 0.6rem">
         </div>
         <button class="btn primary" onclick="agregarGasto()" style="width:auto;padding:0.5rem 1.5rem">Guardar gasto</button>
@@ -354,7 +356,7 @@ function doLogout() {
           <thead><tr>
             <th>Fecha</th>
             <th>Descripción</th>
-            <th>Monto</th>
+            <th class="num">Monto</th>
             <th>Fecha pago</th>
             <th id="g-acciones-th"></th>
           </tr></thead>
@@ -398,11 +400,11 @@ function doLogout() {
         <table class="htable" id="bal-table">
           <thead><tr>
             <th>Mes</th>
-            <th>Ingresos</th>
-            <th>Egresos caja</th>
-            <th>Egresos gastos</th>
-            <th>Total egresos</th>
-            <th>Balance</th>
+            <th class="num">Ingresos</th>
+            <th class="num">Egresos caja</th>
+            <th class="num">Egresos gastos</th>
+            <th class="num">Total egresos</th>
+            <th class="num">Balance</th>
           </tr></thead>
           <tbody id="bal-body"></tbody>
         </table>
@@ -743,7 +745,11 @@ REGLA CRÍTICA: para cada tarjeta, el valor es el número de la columna TOTAL (l
 }
 
 // ══ RENDER RESULTS ════════════════════════════════════════════════
-function money(v) { if (!v && v!==0) return '—'; return '$ ' + Number(v).toLocaleString('es-AR'); }
+function money(v) {
+  if (v === null || v === undefined || v === '' || isNaN(Number(v))) return '—';
+  const n = Math.round(Number(v) * 100) / 100;
+  return (n < 0 ? '−' : '') + '$\u00a0' + Math.abs(n).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 
 function renderResults(d) {
   var grid = document.getElementById('results-grid');
@@ -882,7 +888,7 @@ async function renderHistorial() {
   lista.forEach(r => {
     const diff = r.diferencia||0;
     const dc = diff>0?'pos':diff<0?'neg':'';
-    const ds = diff>0?'+ '+money(diff):money(diff);
+    const ds = diff>0?'+'+money(diff):money(diff);
     const tr2 = document.createElement('tr');
     tr2.onclick = () => openModal(r);
     const tarjetas = (r.visa_credito||0)+(r.visa_debito||0)+(r.amex||0)+(r.mastercard||0)+(r.mastercard_deb||0)+(r.maestro||0)+(r.naranja||0)+(r.or_patagway||0);
@@ -893,13 +899,13 @@ async function renderHistorial() {
     tr2.innerHTML =
       '<td>' + (r.fecha||'—') + (r.contado ? ' <span style="color:var(--accent);font-size:11px">✓</span>' : '') + '</td>' +
       '<td>' + (r.cajera||'—') + '</td>' +
-      '<td class="ac">' + money(r.efectivo_bruto||r.efectivo_total) + '</td>' +
-      '<td class="ac">' + money(tarjetas) + '</td>' +
-      '<td class="ac">' + money((r.transferencias||0)+(r.cuenta_dni||0)) + '</td>' +
-      '<td class="ac">' + money(r.total_general) + '</td>' +
-      (esHistorico ? '<td style="color:var(--text3);font-size:10px">histórico</td>' :
-      '<td class="ac" style="color:' + (cuadra?'var(--accent)':'var(--danger)') + '">' +
-        (cuadra ? '✓' : money(sumaMedios) + '<br><span style="font-size:10px">' + (difVal>0?'+':'') + money(difVal) + '</span>') +
+      '<td class="ac num">' + money(r.efectivo_bruto||r.efectivo_total) + '</td>' +
+      '<td class="ac num">' + money(tarjetas) + '</td>' +
+      '<td class="ac num">' + money((r.transferencias||0)+(r.cuenta_dni||0)) + '</td>' +
+      '<td class="ac num">' + money(r.total_general) + '</td>' +
+      (esHistorico ? '<td class="num" style="color:var(--text3);font-size:0.78rem">histórico</td>' :
+      '<td class="ac num" style="color:' + (cuadra?'var(--accent)':'var(--danger)') + '">' +
+        (cuadra ? '✓' : money(sumaMedios) + '<span class="sub">' + (difVal>0?'+':'') + money(difVal) + '</span>') +
       '</td>') +
       (esReadonly() ? '<td></td>' :
         '<td style="display:flex;gap:4px">' +
@@ -1371,10 +1377,10 @@ async function renderAnalisis() {
     var tr2 = document.createElement('tr');
     tr2.innerHTML = '<td>' + (r.fecha||'—') + (r.contado ? ' <span style="color:var(--accent);font-size:11px">✓</span>' : '') + '</td>' +
       '<td>' + (r.cajera||'—') + '</td>' +
-      '<td class="ac">' + money(r.efectivo_bruto||r.efectivo_total) + '</td>' +
-      '<td class="ac">' + money(tarj) + '</td>' +
-      '<td class="ac">' + money(transf) + '</td>' +
-      '<td class="ac">' + money(r.total_general) + '</td>';
+      '<td class="ac num">' + money(r.efectivo_bruto||r.efectivo_total) + '</td>' +
+      '<td class="ac num">' + money(tarj) + '</td>' +
+      '<td class="ac num">' + money(transf) + '</td>' +
+      '<td class="ac num">' + money(r.total_general) + '</td>';
     tbody.appendChild(tr2);
   });
 }
@@ -1391,7 +1397,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
 // ══ GASTOS ═══════════════════════════════════════════════════════
 function moneyG(n) {
-  return '$ ' + Number(n||0).toLocaleString('es-AR');
+  return money(n || 0);
 }
 
 function esAri() {
@@ -1469,7 +1475,7 @@ async function cargarGastos() {
       var tr = document.createElement('tr');
       tr.innerHTML = '<td>' + (g.fecha||'—') + '</td>' +
         '<td>' + (g.descripcion||'—') + '</td>' +
-        '<td style="font-family:var(--mono);color:var(--warn)">' + moneyG(g.monto) + '</td>' +
+        '<td class="num" style="color:var(--warn)">' + moneyG(g.monto) + '</td>' +
         '<td style="font-family:var(--mono);font-size:0.8rem;color:var(--text2)">' + (g.fecha_pago||'—') + '</td>' +
         (esAdmin ?
           '<td style="display:flex;gap:4px">' +
@@ -1595,11 +1601,11 @@ async function renderBalance() {
     var tr = document.createElement('tr');
     var balColor = balance >= 0 ? 'var(--accent)' : 'var(--danger)';
     tr.innerHTML = '<td style="font-weight:600">' + MESES[m-1] + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--accent)">' + money(d.ingresos) + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--warn)">' + money(d.egresosCaja) + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--warn)">' + money(d.egresosGastos) + '</td>' +
-      '<td style="font-family:var(--mono);color:var(--warn)">' + money(totalEgresos) + '</td>' +
-      '<td style="font-family:var(--mono);font-weight:700;color:' + balColor + '">' + money(balance) + '</td>';
+      '<td class="num" style="color:var(--accent)">' + money(d.ingresos) + '</td>' +
+      '<td class="num" style="color:var(--warn)">' + money(d.egresosCaja) + '</td>' +
+      '<td class="num" style="color:var(--warn)">' + money(d.egresosGastos) + '</td>' +
+      '<td class="num" style="color:var(--warn)">' + money(totalEgresos) + '</td>' +
+      '<td class="num" style="font-weight:700;color:' + balColor + '">' + money(balance) + '</td>';
     tbody.appendChild(tr);
   }
 
@@ -1609,11 +1615,11 @@ async function renderBalance() {
   var trTot = document.createElement('tr');
   trTot.style.borderTop = '2px solid var(--border2)';
   trTot.innerHTML = '<td style="font-weight:700">TOTAL</td>' +
-    '<td style="font-family:var(--mono);font-weight:700;color:var(--accent)">' + money(totIngresos) + '</td>' +
-    '<td style="font-family:var(--mono);font-weight:700;color:var(--warn)">' + money(totEgCaja) + '</td>' +
-    '<td style="font-family:var(--mono);font-weight:700;color:var(--warn)">' + money(totEgGastos) + '</td>' +
-    '<td style="font-family:var(--mono);font-weight:700;color:var(--warn)">' + money(totEg) + '</td>' +
-    '<td style="font-family:var(--mono);font-weight:700;color:' + (totBal>=0?'var(--accent)':'var(--danger)') + '">' + money(totBal) + '</td>';
+    '<td class="num" style="font-weight:700;color:var(--accent)">' + money(totIngresos) + '</td>' +
+    '<td class="num" style="font-weight:700;color:var(--warn)">' + money(totEgCaja) + '</td>' +
+    '<td class="num" style="font-weight:700;color:var(--warn)">' + money(totEgGastos) + '</td>' +
+    '<td class="num" style="font-weight:700;color:var(--warn)">' + money(totEg) + '</td>' +
+    '<td class="num" style="font-weight:700;color:' + (totBal>=0?'var(--accent)':'var(--danger)') + '">' + money(totBal) + '</td>';
   tbody.appendChild(trTot);
 
   var balColor = totBal >= 0 ? 'var(--accent)' : 'var(--danger)';
